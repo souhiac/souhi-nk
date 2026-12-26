@@ -8,9 +8,9 @@ Install one variant with the matching Transport plugin. PowerNukkitX has its own
 
 | Server exercised locally | Build target | Companion | Matching Transport | Result |
 | --- | --- | --- | --- | --- |
-| Cloudburst Nukkit `b8ab239`, 2259 | `nk` | `souhi-nk.jar` | [Transport-NK](https://github.com/souhiac/transport-nk/tree/3d5e5c837a8699bd2e3fdb86ac90b98276f40d89) with `TransportInterface.registerPackets` | Spawn, actions, cancellation, resync and world switch passed |
+| Cloudburst Nukkit `b8ab239`, 2259 | `nk` | `souhi-nk.jar` | [Transport-NK](https://github.com/souhiac/transport-nk/tree/8c286e2b96553c95a2c62cfa4d7d288f67091ce1) with `TransportInterface.registerPackets` | Spawn, actions, cancellation, resync and world switch passed |
 | Lumi 1.6.10 `915d272`, 2225 | `lumi` | `souhi-nk-lumi.jar` | [Transport-Lumi](https://github.com/souhiac/transport-lumi/tree/1857c12c4eb5f2adc7cd84e2b692a5188fde0eaf) | Same session checks passed |
-| Nukkit-MOT 1.26.60-R1 and the 2259 snapshot | `mot` | `souhi-nk-mot.jar` | [Transport-NK-MOT](https://github.com/souhiac/transport-nk-mot/tree/57d9f45330496ab2201218eacfba5790eaa2ee8c) | Experimental. Codec tests and plugin enablement passed. A second Bedrock encryption handshake blocks player login. |
+| Nukkit-MOT 1.26.60-R1 and the 2259 snapshot | `mot` | `souhi-nk-mot.jar` | [Transport-NK-MOT](https://github.com/souhiac/transport-nk-mot/tree/418ebbe2422091676c3e5df1b17b355932d0880c) | Experimental. Codec tests and plugin enablement passed. A second Bedrock encryption handshake blocks player login. |
 
 The tests use disposable local worlds and an authenticated Transport test peer.
 They do not certify a complete retail-client session through WaterdogPE.
@@ -22,7 +22,7 @@ They do not certify a complete retail-client session through WaterdogPE.
    at the proxy and restrict the backend listener to that proxy.
 2. Follow the selected Transport plugin's configuration instructions. Keep its
    shared key out of source control. For classic Nukkit, use the Transport JAR
-   from the same build set as Souhi-NK. Earlier builds lack the extension API.
+   from [Transport-NK 1.1.0](https://github.com/souhiac/transport-nk/releases/tag/v1.1.0). Earlier releases lack the extension API.
 3. Put the matching pair of JARs in the backend's `plugins` directory and restart.
    Check the protocol logged by Souhi-NK. Never install two variants together.
 4. Check a normal player's hotbar, a cancelled interaction, and a transfer between
@@ -42,7 +42,7 @@ Transport-NK and JDK 21 for this companion. Use Java 21 for the commands below.
 
 ```powershell
 git clone https://github.com/souhiac/transport-nk.git upstream
-git -C upstream checkout --detach 3d5e5c837a8699bd2e3fdb86ac90b98276f40d89
+git -C upstream checkout --detach 8c286e2b96553c95a2c62cfa4d7d288f67091ce1
 .\upstream\gradlew.bat -p upstream --no-daemon -I "$PWD\ci\transport.init.gradle" souhiInputs
 .\build.ps1 -Platform nk -TransportInputs .\upstream\build\souhi-inputs.txt
 ```
@@ -53,9 +53,9 @@ Use JDK 21, PowerShell and your installed server and Transport JARs. The script
 compiles against those files, runs the wire fixtures and writes to `build/`.
 
 ```powershell
-.\build.ps1 -Platform nk -ServerJar .\nukkit.jar -TransportJar .\transport-nk-1.0.0.jar
+.\build.ps1 -Platform nk -ServerJar .\nukkit.jar -TransportJar .\transport-nk-1.1.0.jar
 .\build.ps1 -Platform lumi -ServerJar .\Lumi-1.6.10.jar -TransportJar .\transport-lumi-1.0.0.jar
-.\build.ps1 -Platform mot -ServerJar .\nukkit-mot.jar -TransportJar .\transport-nk-mot-1.0.0.jar
+.\build.ps1 -Platform mot -ServerJar .\nukkit-mot.jar -TransportJar .\transport-nk-mot-1.0.1-beta.1.jar
 ```
 
 With a development server JAR, pass its runtime classpath via

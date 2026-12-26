@@ -19,13 +19,13 @@ jobs:
         include:
           - platform: nk
             transport: transport-nk
-            revision: 3d5e5c837a8699bd2e3fdb86ac90b98276f40d89
+            revision: 8c286e2b96553c95a2c62cfa4d7d288f67091ce1
           - platform: lumi
             transport: transport-lumi
             revision: 1857c12c4eb5f2adc7cd84e2b692a5188fde0eaf
           - platform: mot
             transport: transport-nk-mot
-            revision: 57d9f45330496ab2201218eacfba5790eaa2ee8c
+            revision: 418ebbe2422091676c3e5df1b17b355932d0880c
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
