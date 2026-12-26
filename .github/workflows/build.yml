@@ -1,0 +1,59 @@
+name: Build Souhi-NK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test ${{ matrix.platform }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: nk
+            transport: transport-nk
+            revision: 3d5e5c837a8699bd2e3fdb86ac90b98276f40d89
+          - platform: lumi
+            transport: transport-lumi
+            revision: 1857c12c4eb5f2adc7cd84e2b692a5188fde0eaf
+          - platform: mot
+            transport: transport-nk-mot
+            revision: 57d9f45330496ab2201218eacfba5790eaa2ee8c
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: souhiac/${{ matrix.transport }}
+          ref: ${{ matrix.revision }}
+          path: upstream
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Fetch the verified Lumi server
+        if: matrix.platform == 'lumi'
+        run: |
+          curl -fsSL --retry 3 'https://github.com/KoshakMineDEV/Lumi/releases/download/v1.6.10-915d27295eb16793823b7fa36d278fa768b22168/Lumi-1.6.10.jar' -o Lumi.jar
+          echo '7aedde0907ea7a14315ab35f70f01be3f6443b4615aa64b1996156748bea88f0  Lumi.jar' | sha256sum --check
+          echo "LUMI_JAR=$GITHUB_WORKSPACE/Lumi.jar" >> "$GITHUB_ENV"
+      - name: Build the matching Transport plugin
+        working-directory: upstream
+        run: ./gradlew --no-daemon -I ../ci/transport.init.gradle souhiInputs
+      - name: Compile the companion and run its packet fixtures
+        shell: pwsh
+        run: ./build.ps1 -Platform ${{ matrix.platform }} -TransportInputs ./upstream/build/souhi-inputs.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: souhi-nk-${{ matrix.platform }}
+          path: build/souhi-nk*.jar
+          if-no-files-found: error

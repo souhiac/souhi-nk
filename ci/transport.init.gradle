@@ -1,0 +1,16 @@
+// Resolve the same Bedrock API and runtime libraries that the matching Transport build tests.
+allprojects {
+    plugins.withId('java') {
+        def runtime = configurations.testRuntimeClasspath
+        def plugin = tasks.named('jar')
+        def target = layout.buildDirectory.file('souhi-inputs.txt')
+        tasks.register('souhiInputs') {
+            dependsOn plugin
+            doLast {
+                def entries = [plugin.get().archiveFile.get().asFile.absolutePath] +
+                        runtime.files.collect { it.absolutePath }
+                target.get().asFile.setText(entries.join(System.lineSeparator()), 'UTF-8')
+            }
+        }
+    }
+}

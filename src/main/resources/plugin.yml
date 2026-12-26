@@ -1,0 +1,25 @@
+name: SouhiNK
+main: dev.souhi.nk.SouhiPlugin
+version: "0.1.0"
+author: Souhi
+load: POSTWORLD
+description: Souhi backend companion for the authenticated Transport listener.
+permissions:
+  souhi.command:
+    default: op
+  souhi.alerts:
+    default: op
+  souhi.checks:
+    default: op
+  souhi.gui:
+    default: op
+  souhi.info:
+    default: op
+  souhi.logs:
+    default: op
+  souhi.reveal:
+    default: op
+  souhi.stats:
+    default: op
+  souhi.admin:
+    default: op
