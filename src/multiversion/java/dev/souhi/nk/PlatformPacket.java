@@ -6,6 +6,7 @@ import cn.nukkit.network.Network;
 import cn.nukkit.network.protocol.DataPacket;
 import cn.nukkit.network.protocol.InventoryTransactionPacket;
 import cn.nukkit.network.protocol.LevelChunkPacket;
+import cn.nukkit.network.protocol.NetworkChunkPublisherUpdatePacket;
 import cn.nukkit.network.protocol.ProtocolInfo;
 import cn.nukkit.network.protocol.SubChunkPacket;
 
@@ -48,7 +49,8 @@ abstract class PlatformPacket extends DataPacket {
     }
 
     static boolean isTerrain(DataPacket packet) {
-        return packet instanceof LevelChunkPacket || packet instanceof SubChunkPacket;
+        return packet instanceof NetworkChunkPublisherUpdatePacket
+                || packet instanceof LevelChunkPacket || packet instanceof SubChunkPacket;
     }
 
     static InventoryTransactionPacket transaction(Player player) {

@@ -2,6 +2,8 @@ package dev.souhi.nk;
 
 import cn.nukkit.math.Vector2;
 import cn.nukkit.math.Vector3;
+import cn.nukkit.network.protocol.LevelChunkPacket;
+import cn.nukkit.network.protocol.NetworkChunkPublisherUpdatePacket;
 
 import java.util.Arrays;
 import java.util.HexFormat;
@@ -17,6 +19,11 @@ public final class PacketTest {
     }
 
     public static void main(String[] args) {
+        if (!PlatformPacket.isTerrain(new NetworkChunkPublisherUpdatePacket())
+                || !PlatformPacket.isTerrain(new LevelChunkPacket())
+                || PlatformPacket.isTerrain(new SouhiPacket.Ready())) {
+            throw new AssertionError("World checks must precede both publisher and direct terrain packets");
+        }
         decodeActions();
         decodeSynchronization();
         rejectMalformedPackets();

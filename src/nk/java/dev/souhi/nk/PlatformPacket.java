@@ -7,6 +7,7 @@ import cn.nukkit.network.Network;
 import cn.nukkit.network.protocol.DataPacket;
 import cn.nukkit.network.protocol.InventoryTransactionPacket;
 import cn.nukkit.network.protocol.LevelChunkPacket;
+import cn.nukkit.network.protocol.NetworkChunkPublisherUpdatePacket;
 import souhi.transport.nk.TransportInterface;
 import souhi.transport.nk.TransportPacket;
 import souhi.transport.nk.TransportPlayerSession;
@@ -36,7 +37,7 @@ abstract class PlatformPacket extends TransportPacket {
     }
 
     static boolean isTerrain(DataPacket packet) {
-        return packet instanceof LevelChunkPacket;
+        return packet instanceof NetworkChunkPublisherUpdatePacket || packet instanceof LevelChunkPacket;
     }
 
     static InventoryTransactionPacket transaction(Player player) {
