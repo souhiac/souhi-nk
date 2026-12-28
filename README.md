@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/souhiac/souhi-nk/actions/workflows/build.yml/badge.svg)](https://github.com/souhiac/souhi-nk/actions/workflows/build.yml)
 
-Souhi-NK 0.1.0 implements the Souhi backend protocol for the Nukkit family.
+Souhi-NK 0.1.1 implements the Souhi backend protocol for the Nukkit family.
 Install one variant with the matching Transport plugin. PowerNukkitX has its own
 [SouhiPNX](https://github.com/souhiac/souhi-pnx) companion and requires a different API.
 

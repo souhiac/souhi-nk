@@ -1,6 +1,6 @@
 name: SouhiNK
 main: dev.souhi.nk.SouhiPlugin
-version: "0.1.0"
+version: "0.1.1"
 author: Souhi
 load: POSTWORLD
 description: Souhi backend companion for the authenticated Transport listener.
